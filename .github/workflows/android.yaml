@@ -56,4 +56,9 @@ jobs:
         dart pub global activate fvm
         fvm install
         fvm flutter pub get
-        fvm flutter build apk --debug
+        fvm flutter build apk --target-platform android-arm,android-arm64,android-x64 --split-per-abi
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: apk-release
+        path: build/app/outputs/apk/release/
